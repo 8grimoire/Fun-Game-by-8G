@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magic Story Game</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1a0033, #3a0ca3);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}.game-box { width: 90%; max-width: 400px; background: rgba(0,0,0,0.5); padding: 20px; border-radius: 20px; box-shadow: 0 0 20px #c77dff; }
+
+#story { margin-bottom: 20px; min-height: 120px; }
+
+.choice { display: block; background: #7209b7; margin: 10px 0; padding: 12px; border-radius: 10px; cursor: pointer; border: none; color: white; }
+
+.choice:hover { background: #9d4edd; }
+
+</style>
+</head>
+<body>
+<div class="game-box">
+  <h2>🧙 Magic Story</h2>
+  <div id="story"></div>
+  <div id="choices"></div>
+</div><script>
+const storyData = {
+  start: {
+    text: "Kamu bangun di dunia sihir... ada 2 jalan di depanmu.",
+    choices: [
+      { text: "Masuk hutan gelap 🌲", next: "forest" },
+      { text: "Pergi ke akademi sihir 🏫", next: "academy" }
+    ]
+  },
+
+  forest: {
+    text: "Di hutan, kamu bertemu monster bayangan!",
+    choices: [
+      { text: "Lawan ⚔️", next: "fight" },
+      { text: "Kabur 🏃", next: "run" }
+    ]
+  },
+
+  academy: {
+    text: "Kamu diterima di akademi sihir! Pilih kelas.",
+    choices: [
+      { text: "Mage 🔮", next: "mage" },
+      { text: "Healer 💚", next: "healer" }
+    ]
+  },
+
+  fight: {
+    text: "Kamu menang! Kamu jadi pahlawan 🔥",
+    choices: [
+      { text: "Main lagi", next: "start" }
+    ]
+  },
+
+  run: {
+    text: "Kamu selamat, tapi jadi pengecut 😭",
+    choices: [
+      { text: "Coba lagi", next: "start" }
+    ]
+  },
+
+  mage: {
+    text: "Kamu jadi Archmage paling kuat! ✨",
+    choices: [
+      { text: "Main lagi", next: "start" }
+    ]
+  },
+
+  healer: {
+    text: "Kamu jadi penyelamat dunia 💚",
+    choices: [
+      { text: "Main lagi", next: "start" }
+    ]
+  }
+};
+
+function showScene(scene) {
+  const data = storyData[scene];
+  document.getElementById('story').innerText = data.text;
+
+  const choicesDiv = document.getElementById('choices');
+  choicesDiv.innerHTML = '';
+
+  data.choices.forEach(choice => {
+    const btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerText = choice.text;
+    btn.onclick = () => showScene(choice.next);
+    choicesDiv.appendChild(btn);
+  });
+}
+
+showScene('start');
+</script></body>
+</html>
